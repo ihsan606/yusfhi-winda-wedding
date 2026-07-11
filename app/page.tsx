@@ -1,5 +1,6 @@
 import { extractGuestParam } from "@/src/lib/guest-name";
 import { InvitationSections } from "@/src/components/sections/InvitationSections";
+import { OpeningGate } from "@/src/components/opening/OpeningGate";
 import Image from "next/image";
 
 type HomePageProps = {
@@ -12,6 +13,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
 
   return (
     <main className="invitation-page">
+      <OpeningGate guestName={guestName} />
       <section id="opening" className="opening" aria-label="Opening">
         <Image aria-hidden="true" alt="" className="opening__art" fill priority sizes="100vw" src="/assets/opening-couple-chibi.png" />
         <div className="opening__content">
