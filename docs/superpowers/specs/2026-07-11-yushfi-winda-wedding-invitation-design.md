@@ -114,21 +114,23 @@ The RSVP form collects:
 
 Submissions are sent through a Google Apps Script endpoint and stored in Google Sheets. Public wishes are read back from a sanitized endpoint, sorted newest first, and loaded 10 at a time with a cursor-based **Muat Lagi** control.
 
-The form accepts a name of 2-80 characters and a wish of 1-500 characters. Client controls include required-field validation, a hidden honeypot, and a 60-second same-device cooldown, but these are convenience measures rather than the security boundary. The Apps Script endpoint must repeat schema and length validation, reject unknown fields, neutralize spreadsheet formula prefixes (`=`, `+`, `-`, and `@`) before writing, enforce a rate limit using server-side state, and return generic errors without spreadsheet or implementation details.
+The form accepts a name string of 2-80 characters, an attendance enum of `hadir`, `tidak_hadir`, or `ragu`, a wish string of 1-500 characters, boolean `publishConsent` and `anonymous` values, and an empty honeypot string. Client controls include required-field validation, a hidden honeypot, and a 60-second same-device cooldown, but these are convenience measures rather than the security boundary. The Apps Script endpoint must repeat type, enum, and length validation and reject unknown fields. Before writing any user-controlled value to any Sheet cell, remove leading control/whitespace characters for prefix inspection and neutralize values whose first meaningful character is `=`, `+`, `-`, or `@`. It must enforce a server-side rate limit and return generic errors without spreadsheet or implementation details.
 
-Only a consented display name (or “Anonim”) and wish are returned publicly. Attendance status, raw names for anonymous posts, timestamps, network identifiers, and moderation metadata are never returned by the public endpoint. Rows include a moderation status that allows the family to hide or remove abusive content directly in the Sheet. Unconsented wishes remain admin-only. RSVP data is retained until one year after the event, then should be exported or deleted by the owner.
+Only a consented display name (or “Anonim”) and wish can become public. Consented submissions start with moderation status `pending`; only `approved` rows are returned. The family can set `hidden` or `deleted` in the Sheet. Publication consent is required for public eligibility, and anonymous raw names remain admin-only. Attendance status, raw names for anonymous posts, timestamps, rate-limit identifiers, and moderation metadata are never returned by the public endpoint. Unconsented wishes remain admin-only. RSVP rows and audit logs are retained until one year after the event, then exported or deleted by the owner. Expired rate-limit records are deleted automatically after 24 hours.
 
 Loading, success, empty, rate-limited, and retryable failure states must be visible. A Sheets outage must not break other invitation sections. Form status and copy feedback use an `aria-live="polite"` region.
 
 ### Google Apps Script Contract
 
-- `POST` accepts JSON-equivalent fields `name`, `attendance`, `wish`, `publishConsent`, `anonymous`, and a honeypot value; total request payload is capped at 4 KB.
-- Success returns `{ "ok": true }`; validation, rate-limit, and server failures return `{ "ok": false, "code": "VALIDATION|RATE_LIMIT|UNAVAILABLE" }` with an appropriate HTTP status where the deployment path supports it.
+- `POST` sends `application/x-www-form-urlencoded;charset=UTF-8` so the Apps Script Web App can receive a simple cross-origin request without a JSON preflight. It accepts exactly `name`, `attendance`, `wish`, `publishConsent`, `anonymous`, `website` (honeypot), and `clientToken`; decoded payload is capped at 4 KB.
+- Apps Script responds with `ContentService` JSON and a JSON-compatible content type. Success returns `{ "ok": true }`; failures return `{ "ok": false, "code": "VALIDATION|RATE_LIMIT|UNAVAILABLE" }`. Because Apps Script Web Apps do not reliably expose custom HTTP statuses or configurable CORS headers, the frontend always parses the response body and branches primarily on `ok` and `code`, treating parse/network failures as `UNAVAILABLE`.
+- Rate limiting uses a hashed key derived from normalized guest name plus a random persistent `clientToken`; no IP address is assumed to be available. `CacheService` stores short-window counters and `PropertiesService` stores the five-minute duplicate fingerprint. All read-check-write operations run inside `LockService` to prevent concurrent bypass. This is abuse reduction rather than strong identity enforcement.
 - `GET?action=wishes&cursor=<opaque>&limit=10` returns `{ "items": [{ "id", "displayName", "wish" }], "nextCursor": "..." | null }`.
 - The public list returns approved rows only and never accepts arbitrary sheet names, ranges, or sort expressions.
 - Duplicate submissions with the same normalized name and wish inside five minutes are rejected server-side.
 - Requests time out in the frontend after 8 seconds and expose retry without clearing form state.
-- Allowed origins are restricted to the production and preview domains where deployment mechanics permit. The client must use only documented simple requests supported by Apps Script Web Apps.
+- The cursor is an HMAC-signed, base64url payload containing the snapshot's maximum approval time and the last `(approvedAt, id)` pair. Results sort by `approvedAt DESC, id DESC`. A snapshot cutoff prevents newly approved rows from creating duplicates between pages; they appear on a fresh first-page load. Invalid, modified, or expired cursors return `INVALID_CURSOR`, prompting the client to restart from page one.
+- Origin checks are applied where Apps Script exposes the request context, but they are not treated as the primary security control. The client uses only simple requests supported by Apps Script Web Apps.
 - Spreadsheet ID, sheet names, moderation settings, and server secrets are stored in Apps Script Properties, never browser code or public repository files.
 
 ### 9. Gift
@@ -150,9 +152,11 @@ Close with the couple illustration, this wedding prayer and thank-you message, a
 
 > بَارَكَ اللَّهُ لَكَ وَبَارَكَ عَلَيْكَ وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ
 >
-> Semoga Allah memberkahimu dalam kebahagiaan dan kesulitan serta menghimpun kalian berdua dalam kebaikan.
+> Semoga Allah memberi keberkahan kepadamu dan atasmu serta mengumpulkan kalian berdua dalam kebaikan.
 
 > Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu. Matur nuwun.
+
+Render the Arabic prayer with `lang="ar"`, `dir="rtl"`, and Noto Naskh Arabic with a suitable system Arabic fallback. Verify both Arabic prayers/verses and their Indonesian meanings against authoritative sources before production release.
 
 ## Navigation and Motion
 
@@ -166,6 +170,7 @@ Close with the couple illustration, this wedding prayer and thank-you message, a
 - Navigation, audio, RSVP, map, copy, and gift controls use accessible native controls with clear focus states and labels.
 - The opening uses a native button, is fully keyboard operable, never permanently locks scrolling, and moves focus to the invitation heading after opening.
 - Reduced-motion users and failed animations receive the open state immediately.
+- Server-rendered event content is visible by default. The closed-gate overlay is mounted only after JavaScript initializes successfully, so a no-JavaScript or hydration-failure visit can read and navigate the invitation without being trapped behind the opening.
 - All interactive targets are at least 44 x 44 CSS pixels, meet WCAG 2.2 AA contrast, have visible focus, and follow semantic heading order.
 - Decorative images use empty alternative text. The couple portrait receives concise descriptive alternative text.
 - Core event text, addresses, and links remain available when JavaScript, audio, motion, or decorative images fail.
