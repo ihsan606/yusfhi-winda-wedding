@@ -47,3 +47,44 @@ test("marks Arabic verses with the correct language direction", async () => {
   expect(arabic).toHaveAttribute("lang", "ar");
   expect(arabic).toHaveAttribute("dir", "rtl");
 });
+
+test("uses distinct responsive artwork across the cinematic storyline", async () => {
+  await renderPage();
+
+  const expectedScenes = {
+    salam: "salam-mobile.webp",
+    quote: "salam-mobile.webp",
+    mempelai: "couple-garden-mobile.webp",
+    resepsi: "pendopo-mobile.webp",
+    map: "journey-mobile.webp",
+    "ngunduh-mantu": "journey-mobile.webp",
+    rsvp: "evening-mobile.webp",
+    gift: "evening-mobile.webp",
+    "terima-kasih": "closing-mobile.webp",
+  };
+
+  for (const [id, filename] of Object.entries(expectedScenes)) {
+    const artwork = screen.getByTestId(`scene-${id}`);
+    expect(artwork).toHaveAttribute("src", `/images/generated/${filename}`);
+  }
+
+  expect(screen.getByTestId("scene-resepsi")).not.toHaveAttribute(
+    "src",
+    screen.getByTestId("scene-mempelai").getAttribute("src"),
+  );
+  expect(document.getElementById("rsvp")).toHaveClass("section-frame--dark");
+  expect(document.getElementById("terima-kasih")).toHaveClass("section-frame--dark");
+});
+
+test("renders generated raster motion layers as decorative images", async () => {
+  await renderPage();
+
+  const cloudLayers = screen.getAllByTestId("motion-clouds");
+  const foregroundLayers = screen.getAllByTestId("motion-foreground");
+
+  expect(cloudLayers.length).toBeGreaterThan(0);
+  expect(foregroundLayers.length).toBeGreaterThan(0);
+  for (const image of [...cloudLayers, ...foregroundLayers]) {
+    expect(image).toHaveAttribute("alt", "");
+  }
+});
