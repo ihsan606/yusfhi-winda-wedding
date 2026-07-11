@@ -1,0 +1,40 @@
+:root {
+  color-scheme: light;
+  font-family: Georgia, "Times New Roman", serif;
+  background: #f7f3ec;
+  color: #2d332c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  font-size: 3rem;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+@media (min-width: 48rem) {
+  h1 {
+    font-size: 4.5rem;
+  }
+}
