@@ -1,13 +1,10 @@
 import { describe, expect, test } from "vitest";
 
-import {
-  extractGuestParam,
-  normalizeGuestName,
-} from "@/src/lib/guest-name";
+import { extractGuestParam } from "@/src/lib/guest-name";
 
 describe("extractGuestParam", () => {
-  test("returns undefined when the query parameter is missing", () => {
-    expect(extractGuestParam(undefined)).toBeUndefined();
+  test("uses the fallback when the query parameter is missing", () => {
+    expect(extractGuestParam(undefined)).toBe("Tamu Undangan");
   });
 
   test("returns a single decoded query value unchanged", () => {
@@ -26,22 +23,17 @@ describe("extractGuestParam", () => {
     );
     expect(extractGuestParam("%E0%A4%A")).toBe("%E0%A4%A");
   });
-});
 
-describe("normalizeGuestName", () => {
-  test.each([undefined, "", " \t\n "])(
-    "uses the fallback for a missing or empty value: %s",
-    (value) => {
-      expect(normalizeGuestName(value)).toBe("Tamu Undangan");
-    },
-  );
+  test("uses the fallback when the query value is whitespace only", () => {
+    expect(extractGuestParam(" \t\n ")).toBe("Tamu Undangan");
+  });
 
   test("normalizes to NFC and trims outer whitespace", () => {
-    expect(normalizeGuestName("  Cafe\u0301  ")).toBe("Caf\u00e9");
+    expect(extractGuestParam("  Cafe\u0301  ")).toBe("Caf\u00e9");
   });
 
   test("removes Unicode control characters", () => {
-    expect(normalizeGuestName("Bapak\u0000 dan\nIbu\u007f")).toBe(
+    expect(extractGuestParam("Bapak\u0000 dan\nIbu\u007f")).toBe(
       "Bapak danIbu",
     );
   });
@@ -49,14 +41,14 @@ describe("normalizeGuestName", () => {
   test("caps the result at 80 Unicode code points without splitting astral characters", () => {
     const value = `${"A".repeat(79)}${"\ud83d\ude00".repeat(2)}`;
 
-    expect(normalizeGuestName(value)).toBe(`${"A".repeat(79)}\ud83d\ude00`);
-    expect(Array.from(normalizeGuestName(value))).toHaveLength(80);
+    expect(extractGuestParam(value)).toBe(`${"A".repeat(79)}\ud83d\ude00`);
+    expect(Array.from(extractGuestParam(value))).toHaveLength(80);
   });
 
   test.each(["\ud800", "Nama\udfffTamu"])(
     "uses the fallback for malformed surrogate input",
     (value) => {
-      expect(normalizeGuestName(value)).toBe("Tamu Undangan");
+      expect(extractGuestParam(value)).toBe("Tamu Undangan");
     },
   );
 });
