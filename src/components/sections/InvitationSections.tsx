@@ -1,6 +1,8 @@
 import Image from "next/image";
 
 import { invitation, type InvitationEvent } from "@/src/content/invitation";
+import { GiftDetails } from "@/src/components/gift/GiftDetails";
+import { RsvpForm } from "@/src/components/rsvp/RsvpForm";
 
 import { SectionFrame } from "./SectionFrame";
 
@@ -152,7 +154,7 @@ export function InvitationSections() {
         tone="dark"
       >
         <p className="lead-copy">Kehadiran dan doa terbaik Anda akan menjadi kebahagiaan bagi kami.</p>
-        <p>Form konfirmasi kehadiran dan ucapan selamat akan tersedia di sini.</p>
+        <RsvpForm endpoint={process.env.NEXT_PUBLIC_RSVP_ENDPOINT ?? ""} />
       </SectionFrame>
 
       <SectionFrame
@@ -164,16 +166,7 @@ export function InvitationSections() {
         tone="dark"
       >
         <p>Doa restu Anda sudah lebih dari cukup. Bagi yang berkenan mengirimkan tanda kasih, berikut detailnya.</p>
-        <div className="gift-stack">
-          {invitation.gifts.accounts.map((account) => (
-            <article key={account.accountNumber} className="gift-account">
-              <p>{account.bank}</p>
-              <strong>{account.accountNumber}</strong>
-              <span>a.n. {account.accountName}</span>
-            </article>
-          ))}
-        </div>
-        <p className="shipping-address"><strong>Alamat pengiriman kado</strong>{invitation.gifts.shippingAddress}</p>
+        <GiftDetails />
       </SectionFrame>
 
       <SectionFrame

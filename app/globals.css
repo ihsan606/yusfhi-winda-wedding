@@ -96,6 +96,22 @@ dd { margin: .2rem 0 0; color: var(--ink); line-height: 1.55; }
 .shipping-address strong { display: block; margin-bottom: .5rem; color: var(--deep-blue); }
 .prayer-copy { margin-bottom: 1rem; }
 
+.rsvp-form { display: grid; gap: 1rem; width: min(100%, 34rem); margin: 2rem auto 0; text-align: left; }
+.rsvp-form label:not(.rsvp-check) { display: grid; gap: .4rem; }
+.rsvp-form label > span { color: #fff8e8; font-weight: 700; }
+.rsvp-form input, .rsvp-form select, .rsvp-form textarea { width: 100%; min-height: 2.75rem; padding: .72rem .8rem; border: 1px solid rgb(231 196 127 / .62); border-radius: 0; background: rgb(255 248 232 / .92); color: #20313d; font: inherit; }
+.rsvp-form textarea { resize: vertical; }
+.rsvp-form small { color: #ffe0c5; font-weight: 700; }
+.rsvp-check { display: flex; align-items: flex-start; gap: .65rem; }
+.rsvp-check input { flex: 0 0 auto; width: 1.25rem; min-height: 1.25rem; margin-top: .2rem; }
+.rsvp-form button, .gift-disclosure, .gift-account button { min-height: 2.75rem; border: 1px solid #e7c47f; background: #40576a; color: #fff8e8; padding: .7rem 1rem; cursor: pointer; font: 700 1rem Georgia, "Times New Roman", serif; }
+.rsvp-form button:disabled { cursor: not-allowed; opacity: .58; }
+.rsvp-honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; opacity: 0; }
+.form-status { min-height: 1.7em; margin: 0; color: #fff8e8; text-align: center; }
+.gift-disclosure { margin-top: 1rem; }
+.gift-details { margin-top: 1.5rem; }
+.gift-account button { justify-self: center; margin-top: .65rem; background: transparent; color: #fff8e8; }
+
 @keyframes cloud-drift {
   from { transform: translate3d(-2%, 0, 0); }
   to { transform: translate3d(14%, 1.5rem, 0); }
