@@ -30,6 +30,17 @@ The supplied couple illustration is used directly as the primary hero image. Ima
 
 Assets should be generated without embedded text. Final delivery formats should favor transparent WebP or PNG for layered ornaments and optimized AVIF/WebP for full backgrounds. The image-generation prompts must preserve the reference palette and illustration treatment.
 
+Decorative assets must not be recreated with CSS gradients, CSS pseudo-elements, inline SVG, canvas drawing, or HTML shapes. CSS color fills and shadows remain allowed for ordinary layout and controls, but not as visual ornamentation.
+
+Asset delivery targets:
+
+- provide mobile and desktop background variants at approximately 1080 x 1920 and 1920 x 1080 where composition differs;
+- provide transparent ornaments at 2x their maximum rendered dimensions;
+- preserve a safe central focal area for text and controls;
+- keep the opening's initially loaded image payload at or below 1.2 MB compressed and all decorative images at or below 4 MB on first visit;
+- use WebP/AVIF by default, retaining PNG only when transparency quality requires it;
+- include non-decorative background-color fallbacks so missing images never hide content.
+
 ## Experience Flow
 
 ### 1. Opening
@@ -40,11 +51,21 @@ After the button is pressed, the gate layers separate, the main page becomes scr
 
 ### 2. Salam
 
-Show an Islamic greeting and a concise invitation statement from both families. The visual setting resembles a calm pendopo interior.
+Show this greeting and invitation statement from both families. The visual setting resembles a calm pendopo interior.
+
+> Assalamu'alaikum warahmatullahi wabarakatuh.
+>
+> Dengan memohon rahmat dan rida Allah SWT, tanpa mengurangi rasa hormat, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk menghadiri rangkaian pernikahan putra-putri kami.
 
 ### 3. Quote
 
-Show QS. Ar-Rum 21 in Arabic with an Indonesian translation. Arabic text must remain readable and use an appropriate Arabic font and direction.
+Show QS. Ar-Rum 21 in Arabic with the Indonesian translation below it:
+
+> وَمِنْ اٰيٰتِهٖٓ اَنْ خَلَقَ لَكُمْ مِّنْ اَنْفُسِكُمْ اَزْوَاجًا لِّتَسْكُنُوْٓا اِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَّوَدَّةً وَّرَحْمَةًۗ اِنَّ فِيْ ذٰلِكَ لَاٰيٰتٍ لِّقَوْمٍ يَّتَفَكَّرُوْنَ
+
+> “Di antara tanda-tanda (kebesaran)-Nya ialah bahwa Dia menciptakan pasangan-pasangan untukmu dari (jenis) dirimu sendiri agar kamu merasa tenteram kepadanya. Dia menjadikan di antaramu rasa cinta dan kasih sayang. Sesungguhnya pada yang demikian itu benar-benar terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir.” (QS. Ar-Rum: 21)
+
+Render the Arabic verse with `lang="ar"`, `dir="rtl"`, and the Noto Naskh Arabic font. Verify the final Arabic text and Indonesian translation against an authoritative Indonesian Quran source before production release.
 
 ### 4. Mempelai
 
@@ -59,15 +80,15 @@ Present both partners and their parents:
 
 Present the two events at the bride's family home:
 
-- **Akad nikah:** Ahad, 2 August 2026, 07:00 WIB
+- **Akad nikah:** Ahad, 2 August 2026, 07:00 WIB; no end time was supplied, so the interface must not invent one
 - **Reception:** Ahad, 2 August 2026, 12:00 WIB until finished
-- **Venue:** Rumah Mempelai Wanita, Ds. Kalipucung RT 01/RW 04, Kec. Sanankulon, Kab. Blitar
+- **Venue:** Rumah Mempelai Wanita, Ds. Kalipucung, RT 01/RW 04, Kec. Sanankulon, Kab. Blitar
 
-A countdown targets the akad time. Once the event has passed, it changes to a non-negative completed-state message rather than displaying negative values.
+A countdown targets `2026-08-02T07:00:00+07:00` (`Asia/Jakarta`). Once the event has passed, it changes to a non-negative completed-state message rather than displaying negative values.
 
 ### 6. Map
 
-Provide a location button for the bride's family home:
+Provide a location button for the bride's family home and keep the full readable address visible as a fallback:
 
 `https://maps.app.goo.gl/Km2ajgqAmCk6iRQk8`
 
@@ -75,9 +96,9 @@ Provide a location button for the bride's family home:
 
 Present the second celebration:
 
-- **Date:** Ahad, 16 August 2026
+- **Date and machine time:** Ahad, 16 August 2026; `2026-08-16T10:00:00+07:00` (`Asia/Jakarta`)
 - **Time:** 10:00 WIB until finished
-- **Venue:** Rumah Mempelai Pria, RT/RW 02/01 Tlogo, Ds. Duri, Kec. Slahung, Kab. Ponorogo
+- **Venue:** Rumah Mempelai Pria, Tlogo, Ds. Duri, RT 02/RW 01, Kec. Slahung, Kab. Ponorogo
 - **Map:** `https://maps.app.goo.gl/Lk1iaDbicXWCdTA76`
 
 ### 8. RSVP and Wishes
@@ -88,10 +109,27 @@ The RSVP form collects:
 - attendance status;
 - short message or prayer;
 - submission timestamp.
+- explicit consent to publish the submitted name and wish;
+- an optional **Tampilkan sebagai anonim** choice.
 
-Submissions are sent through a Google Apps Script endpoint and stored in Google Sheets. Public wishes are read back from a sanitized endpoint, sorted newest first, and loaded in limited batches with a **Muat Lagi** control.
+Submissions are sent through a Google Apps Script endpoint and stored in Google Sheets. Public wishes are read back from a sanitized endpoint, sorted newest first, and loaded 10 at a time with a cursor-based **Muat Lagi** control.
 
-The form must validate required fields and reasonable length limits, include a honeypot, prevent immediate repeat submission on the same device, and render all submitted content as plain text. Loading, success, empty, and retryable failure states must be visible. A Sheets outage must not break other invitation sections.
+The form accepts a name of 2-80 characters and a wish of 1-500 characters. Client controls include required-field validation, a hidden honeypot, and a 60-second same-device cooldown, but these are convenience measures rather than the security boundary. The Apps Script endpoint must repeat schema and length validation, reject unknown fields, neutralize spreadsheet formula prefixes (`=`, `+`, `-`, and `@`) before writing, enforce a rate limit using server-side state, and return generic errors without spreadsheet or implementation details.
+
+Only a consented display name (or “Anonim”) and wish are returned publicly. Attendance status, raw names for anonymous posts, timestamps, network identifiers, and moderation metadata are never returned by the public endpoint. Rows include a moderation status that allows the family to hide or remove abusive content directly in the Sheet. Unconsented wishes remain admin-only. RSVP data is retained until one year after the event, then should be exported or deleted by the owner.
+
+Loading, success, empty, rate-limited, and retryable failure states must be visible. A Sheets outage must not break other invitation sections. Form status and copy feedback use an `aria-live="polite"` region.
+
+### Google Apps Script Contract
+
+- `POST` accepts JSON-equivalent fields `name`, `attendance`, `wish`, `publishConsent`, `anonymous`, and a honeypot value; total request payload is capped at 4 KB.
+- Success returns `{ "ok": true }`; validation, rate-limit, and server failures return `{ "ok": false, "code": "VALIDATION|RATE_LIMIT|UNAVAILABLE" }` with an appropriate HTTP status where the deployment path supports it.
+- `GET?action=wishes&cursor=<opaque>&limit=10` returns `{ "items": [{ "id", "displayName", "wish" }], "nextCursor": "..." | null }`.
+- The public list returns approved rows only and never accepts arbitrary sheet names, ranges, or sort expressions.
+- Duplicate submissions with the same normalized name and wish inside five minutes are rejected server-side.
+- Requests time out in the frontend after 8 seconds and expose retry without clearing form state.
+- Allowed origins are restricted to the production and preview domains where deployment mechanics permit. The client must use only documented simple requests supported by Apps Script Web Apps.
+- Spreadsheet ID, sheet names, moderation settings, and server secrets are stored in Apps Script Properties, never browser code or public repository files.
 
 ### 9. Gift
 
@@ -108,7 +146,13 @@ Sensitive gift details may be placed behind an explicit **Lihat Tanda Kasih** in
 
 ### 10. Terima Kasih
 
-Close with the couple illustration, a wedding prayer, a concise thank-you message, and both names. The closing composition visually returns to the opening motifs with a calmer layout.
+Close with the couple illustration, this wedding prayer and thank-you message, and both names. The closing composition visually returns to the opening motifs with a calmer layout.
+
+> بَارَكَ اللَّهُ لَكَ وَبَارَكَ عَلَيْكَ وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ
+>
+> Semoga Allah memberkahimu dalam kebahagiaan dan kesulitan serta menghimpun kalian berdua dalam kebaikan.
+
+> Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu. Matur nuwun.
 
 ## Navigation and Motion
 
@@ -120,6 +164,11 @@ Close with the couple illustration, a wedding prayer, a concise thank-you messag
 - Motion must not block content or cause layout shifts.
 - Honor `prefers-reduced-motion` and reduce effects on low-power/mobile conditions.
 - Navigation, audio, RSVP, map, copy, and gift controls use accessible native controls with clear focus states and labels.
+- The opening uses a native button, is fully keyboard operable, never permanently locks scrolling, and moves focus to the invitation heading after opening.
+- Reduced-motion users and failed animations receive the open state immediately.
+- All interactive targets are at least 44 x 44 CSS pixels, meet WCAG 2.2 AA contrast, have visible focus, and follow semantic heading order.
+- Decorative images use empty alternative text. The couple portrait receives concise descriptive alternative text.
+- Core event text, addresses, and links remain available when JavaScript, audio, motion, or decorative images fail.
 
 ## Technical Architecture
 
@@ -131,12 +180,14 @@ Close with the couple illustration, a wedding prayer, a concise thank-you messag
 - Treat the Apps Script URL as environment configuration.
 - Lazy-load below-the-fold decorative assets and provide stable dimensions to avoid layout shift.
 - Use optimized responsive images and preserve transparent layers only where compositing requires them.
+- Both shortened map URLs must be manually verified before release to resolve to the intended residential entrance. Open external map links in a safe new context and retain readable address text beside each link.
 
 ## Audio
 
-The requested song is **Bermuara** by Rizky Febian and Mahalini. Playback starts only after a user gesture, with visible play/mute controls and a no-audio fallback.
+The requested song is **Bermuara** by Rizky Febian and Mahalini. Initial state is paused. Playback may start only after the **Buka Undangan** gesture, at a conservative default volume, with a visible play/mute button whose accessible label reflects its current state. Audio continues during in-page navigation but does not auto-resume after a page reload.
 
 The project must not bundle or publish a copyrighted recording unless the user supplies an appropriately licensed audio file or approved streaming/embed mechanism. Development may use a clearly marked placeholder audio asset.
+Placeholder audio must be removed from the production build.
 
 ## Error Handling
 
@@ -163,6 +214,8 @@ Verify at minimum:
 - reduced-motion behavior;
 - no overlapping text or controls;
 - image loading, stable layout, and acceptable performance on a throttled mobile connection.
+
+Performance acceptance uses a mid-range mobile viewport under Lighthouse mobile throttling: LCP at or below 2.5 seconds, CLS at or below 0.1, no long task caused by decorative motion above 200 ms, opening payload at or below 1.2 MB, and total first-visit decorative image transfer at or below 4 MB.
 
 ## Out of Scope
 
