@@ -12,7 +12,7 @@ export function extractGuestParam(
 
   const normalized = selectedValue
     .normalize("NFC")
-    .replace(/\p{Cc}/gu, "")
+    .replace(/[\p{Cc}\p{Bidi_Control}]/gu, "")
     .trim();
 
   if (normalized.length === 0) {

@@ -71,4 +71,10 @@ describe("calculateCountdown", () => {
       RangeError,
     );
   });
+
+  test("rejects a non-finite subtraction result", () => {
+    expect(() =>
+      calculateCountdown(Number.MAX_VALUE, -Number.MAX_VALUE),
+    ).toThrow(RangeError);
+  });
 });

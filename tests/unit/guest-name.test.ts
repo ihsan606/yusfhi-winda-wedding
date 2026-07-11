@@ -38,6 +38,13 @@ describe("extractGuestParam", () => {
     );
   });
 
+  test.each([
+    ["bidi override controls", "Tamu\u202eUndangan", "TamuUndangan"],
+    ["bidi isolate controls", "Tamu\u2066Undangan\u2069", "TamuUndangan"],
+  ])("removes %s", (_label, value, expected) => {
+    expect(extractGuestParam(value)).toBe(expected);
+  });
+
   test("caps the result at 80 Unicode code points without splitting astral characters", () => {
     const value = `${"A".repeat(79)}${"\ud83d\ude00".repeat(2)}`;
 

@@ -20,7 +20,13 @@ export function calculateCountdown(
     throw new RangeError("Countdown epochs must be finite numbers");
   }
 
-  const remainingMs = Math.max(0, targetEpochMs - nowEpochMs);
+  const deltaMs = targetEpochMs - nowEpochMs;
+
+  if (!Number.isFinite(deltaMs)) {
+    throw new RangeError("Countdown delta must be a finite number");
+  }
+
+  const remainingMs = Math.max(0, deltaMs);
 
   return {
     remainingMs,
