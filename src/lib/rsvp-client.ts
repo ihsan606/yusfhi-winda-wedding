@@ -5,6 +5,17 @@ export type RsvpResponse = Readonly<{
   code?: "VALIDATION" | "RATE_LIMIT" | "UNAVAILABLE";
 }>;
 
+export type PublicWish = Readonly<{
+  id: string;
+  displayName: string;
+  wish: string;
+}>;
+
+export type WishesResponse = Readonly<{
+  items: readonly PublicWish[];
+  nextCursor: string | null;
+}>;
+
 export async function submitRsvp(endpoint: string, payload: RsvpPayload): Promise<RsvpResponse> {
   if (!endpoint) return { ok: false, code: "UNAVAILABLE" };
 
@@ -32,4 +43,24 @@ export async function submitRsvp(endpoint: string, payload: RsvpPayload): Promis
   } finally {
     clearTimeout(timeout);
   }
+}
+
+export async function loadWishes(endpoint: string): Promise<WishesResponse> {
+  if (!endpoint) return { items: [], nextCursor: null };
+  const url = new URL(endpoint);
+  url.searchParams.set("action", "wishes");
+  const response = await fetch(url, { method: "GET" });
+  const result = (await response.json()) as Partial<WishesResponse>;
+  if (!Array.isArray(result.items)) throw new Error("Invalid wishes response");
+  return {
+    items: result.items.filter(
+      (item): item is PublicWish =>
+        typeof item === "object" &&
+        item !== null &&
+        typeof item.id === "string" &&
+        typeof item.displayName === "string" &&
+        typeof item.wish === "string",
+    ),
+    nextCursor: typeof result.nextCursor === "string" ? result.nextCursor : null,
+  };
 }

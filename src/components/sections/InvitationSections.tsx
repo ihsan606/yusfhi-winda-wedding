@@ -3,6 +3,7 @@ import Image from "next/image";
 import { invitation, type InvitationEvent } from "@/src/content/invitation";
 import { GiftDetails } from "@/src/components/gift/GiftDetails";
 import { RsvpForm } from "@/src/components/rsvp/RsvpForm";
+import { WishesList } from "@/src/components/rsvp/WishesList";
 
 import { SectionFrame } from "./SectionFrame";
 
@@ -40,6 +41,7 @@ export function InvitationSections() {
   const { bride, groom } = invitation.couple;
   const brideVenue = invitation.venues["bride-home"];
   const groomVenue = invitation.venues["groom-home"];
+  const rsvpEndpoint = process.env.NEXT_PUBLIC_RSVP_ENDPOINT ?? "";
 
   return (
     <>
@@ -154,7 +156,8 @@ export function InvitationSections() {
         tone="dark"
       >
         <p className="lead-copy">Kehadiran dan doa terbaik Anda akan menjadi kebahagiaan bagi kami.</p>
-        <RsvpForm endpoint={process.env.NEXT_PUBLIC_RSVP_ENDPOINT ?? ""} />
+        <RsvpForm endpoint={rsvpEndpoint} />
+        <WishesList endpoint={rsvpEndpoint} />
       </SectionFrame>
 
       <SectionFrame

@@ -111,6 +111,11 @@ dd { margin: .2rem 0 0; color: var(--ink); line-height: 1.55; }
 .gift-disclosure { margin-top: 1rem; }
 .gift-details { margin-top: 1.5rem; }
 .gift-account button { justify-self: center; margin-top: .65rem; background: transparent; color: #fff8e8; }
+.wishes-note { margin: 1.5rem 0 0; color: #e7d9bd; }
+.wishes-list { display: grid; gap: .8rem; margin-top: 2rem; text-align: left; }
+.wish-item { padding: 1rem 1.1rem; border-left: 2px solid #e7c47f; background: rgb(20 37 48 / .72); }
+.wish-item h3 { margin: 0 0 .3rem; color: #e7c47f; font-size: 1rem; }
+.wish-item p { margin: 0; color: #fff8e8; }
 
 @keyframes cloud-drift {
   from { transform: translate3d(-2%, 0, 0); }
