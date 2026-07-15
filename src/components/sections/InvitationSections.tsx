@@ -15,7 +15,6 @@ function EventDetails({ event }: Readonly<{ event: InvitationEvent }>) {
 
   return (
     <article className="event-detail">
-      <h3>{event.title === "Akad" ? "Akad Nikah" : event.title}</h3>
       <dl>
         <div>
           <dt>Hari & tanggal</dt>

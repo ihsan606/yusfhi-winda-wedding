@@ -32,7 +32,7 @@ test("renders the full invitation journey with every requested section", async (
 test("renders ceremony details with an inline map link per event, and the mempelai video scene", async () => {
   await renderPage();
 
-  expect(screen.getByRole("heading", { name: "Akad Nikah", level: 3 })).toBeVisible();
+  expect(screen.getByRole("heading", { name: "Akad Nikah", level: 2 })).toBeVisible();
   expect(screen.getAllByText("Ahad, 2 Agustus 2026")).toHaveLength(2);
   expect(screen.getAllByText("Ds. Kalipucung, RT 01/RW 04, Kec. Sanankulon, Kab. Blitar")).toHaveLength(2);
 
