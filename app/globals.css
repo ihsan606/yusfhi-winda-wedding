@@ -6,6 +6,7 @@
   --deep-blue: #40576a;
   --gold: #a77a42;
   --line: color-mix(in srgb, var(--gold) 35%, transparent);
+  --card-max-width: 30rem;
   font-family: Georgia, "Times New Roman", serif;
   background: var(--ivory);
   color: var(--ink);
@@ -23,7 +24,13 @@ a { color: inherit; }
 
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
-.invitation-page { overflow: clip; }
+.invitation-page {
+  overflow: clip;
+  max-width: var(--card-max-width);
+  margin-inline: auto;
+  container-type: inline-size;
+  box-shadow: 0 0 3rem color-mix(in srgb, var(--ink) 18%, transparent);
+}
 
 .opening, .section-frame { position: relative; isolation: isolate; overflow: hidden; }
 
@@ -79,8 +86,14 @@ h1 span { display: block; color: var(--gold); font-size: .7em; }
 }
 .section-frame--video .event-detail,
 .section-frame--video .map-place,
-.section-frame--video .gift-account {
+.section-frame--video .gift-account,
+.section-frame--video .copy-panel {
   background: color-mix(in srgb, var(--ivory) 58%, transparent);
+  backdrop-filter: blur(8px);
+}
+.copy-panel { padding: 1.1rem 1.25rem; }
+.section-frame--video.section-frame--dark .copy-panel {
+  background: rgb(20 37 48 / .55);
   backdrop-filter: blur(8px);
 }
 .section-frame--video.section-frame--dark .event-detail,
@@ -157,7 +170,7 @@ dd { margin: .2rem 0 0; color: var(--ink); line-height: 1.55; }
   }
 }
 
-@media (min-width: 48rem) {
+@container (min-width: 48rem) {
   .opening__art { object-position: center 38%; }
   .opening__content { padding-top: 4rem; }
   .section-frame__content { width: min(100%, 48rem); }

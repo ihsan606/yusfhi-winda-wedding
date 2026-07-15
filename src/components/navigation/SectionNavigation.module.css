@@ -1,7 +1,7 @@
 .wrapper {
   position: fixed;
   z-index: 15;
-  right: clamp(0.9rem, 4vw, 1.5rem);
+  right: max(clamp(0.9rem, 4vw, 1.5rem), calc((100vw - var(--card-max-width)) / 2 + clamp(0.9rem, 4vw, 1.5rem)));
   bottom: clamp(0.9rem, 4vw, 1.5rem);
   display: flex;
   flex-direction: column;

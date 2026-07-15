@@ -45,7 +45,10 @@ export function WishesList({ endpoint, load = loadWishes }: WishesListProps) {
   if (items.length === 0) return <p className="wishes-note">Belum ada ucapan yang dipublikasikan.</p>;
 
   return (
-    <div className="grid gap-3 mt-8 text-left" aria-label="Ucapan untuk mempelai">
+    <div
+      className="grid gap-3 mt-8 max-h-[28rem] overflow-y-auto pr-2 text-left"
+      aria-label="Ucapan untuk mempelai"
+    >
       {items.map((item) => (
         <Card key={item.id} className="border-l-4 border-l-secondary py-4">
           <CardContent className="px-4">

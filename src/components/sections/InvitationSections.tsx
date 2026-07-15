@@ -52,8 +52,10 @@ export function InvitationSections() {
         title="Salam pembuka"
         video={invitation.media.salamBackground}
       >
-        <p className="lead-copy">{invitation.copy.salam.greeting}</p>
-        <p>{invitation.copy.salam.invitation}</p>
+        <div className="copy-panel">
+          <p className="lead-copy">{invitation.copy.salam.greeting}</p>
+          <p>{invitation.copy.salam.invitation}</p>
+        </div>
       </SectionFrame>
 
       <SectionFrame
@@ -65,7 +67,7 @@ export function InvitationSections() {
         title="Tentang pertemuan"
         video={invitation.media.quoteBackground}
       >
-        <blockquote>
+        <blockquote className="copy-panel">
           <p lang="ar" dir="rtl" className="arabic-copy">{invitation.copy.quran.arabic}</p>
           <p>{invitation.copy.quran.translation}</p>
         </blockquote>
