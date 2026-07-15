@@ -1,0 +1,61 @@
+/*
+ * Isolated Tailwind entrypoint for shadcn/ui RSVP components only.
+ * Preflight is intentionally skipped so Tailwind never resets the
+ * hand-built typography/spacing used by the rest of the site (see
+ * globals.css). Only the theme tokens and utility classes are loaded.
+ */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@source "../src/**/*.{ts,tsx}";
+
+@theme inline {
+  --color-background: var(--rs-background);
+  --color-foreground: var(--rs-foreground);
+  --color-card: var(--rs-card);
+  --color-card-foreground: var(--rs-card-foreground);
+  --color-popover: var(--rs-popover);
+  --color-popover-foreground: var(--rs-popover-foreground);
+  --color-primary: var(--rs-primary);
+  --color-primary-foreground: var(--rs-primary-foreground);
+  --color-secondary: var(--rs-secondary);
+  --color-secondary-foreground: var(--rs-secondary-foreground);
+  --color-muted: var(--rs-muted);
+  --color-muted-foreground: var(--rs-muted-foreground);
+  --color-accent: var(--rs-accent);
+  --color-accent-foreground: var(--rs-accent-foreground);
+  --color-destructive: var(--rs-destructive);
+  --color-destructive-foreground: var(--rs-destructive-foreground);
+  --color-border: var(--rs-border);
+  --color-input: var(--rs-input);
+  --color-ring: var(--rs-ring);
+  --radius-sm: calc(var(--rs-radius) - 4px);
+  --radius-md: calc(var(--rs-radius) - 2px);
+  --radius-lg: var(--rs-radius);
+  --radius-xl: calc(var(--rs-radius) + 4px);
+  --font-sans: Georgia, "Times New Roman", serif;
+}
+
+.rsvp-shadcn {
+  --rs-background: #fbf5e9;
+  --rs-foreground: #2b3a3a;
+  --rs-card: #fbf5e9;
+  --rs-card-foreground: #2b3a3a;
+  --rs-popover: #fbf5e9;
+  --rs-popover-foreground: #2b3a3a;
+  --rs-primary: #40576a;
+  --rs-primary-foreground: #fbf5e9;
+  --rs-secondary: #a77a42;
+  --rs-secondary-foreground: #fbf5e9;
+  --rs-muted: #f1e7d4;
+  --rs-muted-foreground: #526260;
+  --rs-accent: #a77a42;
+  --rs-accent-foreground: #fbf5e9;
+  --rs-destructive: #9c3b2e;
+  --rs-destructive-foreground: #fbf5e9;
+  --rs-border: color-mix(in srgb, #a77a42 35%, transparent);
+  --rs-input: color-mix(in srgb, #a77a42 45%, transparent);
+  --rs-ring: #40576a;
+  --rs-radius: 0rem;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--rs-foreground);
+}

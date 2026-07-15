@@ -20,10 +20,11 @@ Generated with the built-in `imagegen` workflow on 2026-07-12. The approved coup
 | Jasmine garden | `couple-garden-{mobile,desktop}.webp` | Mempelai | Botanical courtyard with twin carved focal zones, jasmine arches, lantern details, balanced center. | Lazy. |
 | Ceremonial pendopo | `pendopo-{mobile,desktop}.webp` | Akad, Resepsi | Warm midday gebyok and pendopo, restrained janur and jasmine, broad central event panel. | Lazy. |
 | East Java journey | `journey-{mobile,desktop}.webp` | Map, Ngunduh Mantu | Winding path through rice terraces and hills from Blitar toward Ponorogo, limasan house in distance. | Lazy. |
-| Blue-hour courtyard | `evening-{mobile,desktop}.webp` | RSVP, Ucapan, Gift | Dusty-blue evening courtyard, warm lanterns and carved screens, quiet central form area. | Lazy. |
+| Blue-hour courtyard | `evening-{mobile,desktop}.webp` | Gift | Dusty-blue evening courtyard, warm lanterns and carved screens, quiet central form area. | Lazy. |
+| Golden-hour pendopo table | `rsvp-{mobile,desktop}.webp` | RSVP, Ucapan | User-supplied illustration: sunlit open pendopo interior, sheer curtains, floral table setting, distant hills and a limasan house through the arches. Not AI-generated; supplied directly by the user on 2026-07-12 and processed the same as generated scenes. | Lazy. |
 | Moonlit closing | `closing-{mobile,desktop}.webp` | Terima Kasih | Crescent moon, distant pendopo, gold cloud lines, jasmine and gunungan lower frame. | Lazy. |
 
-Mobile sources are 1080x1920. Desktop sources are 1920x1080 center crops made with `scripts/process-image-assets.mjs`. Backgrounds use WebP quality 72 and stable dimensions.
+Mobile sources are 1080x1920. Desktop sources are 1920x1080 center crops. Generated scenes were made with `scripts/process-image-assets.mjs`; the user-supplied `rsvp` scene was processed the same way from `tmp/imagegen/sources/rsvp-pendopo.jpeg` (source 720x1280, no crop needed — same aspect ratio). Backgrounds use WebP quality 72 and stable dimensions.
 
 ## Motion Overlays
 

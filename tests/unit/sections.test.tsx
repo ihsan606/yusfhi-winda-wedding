@@ -18,6 +18,7 @@ test("renders the full invitation journey with every requested section", async (
     "salam",
     "quote",
     "mempelai",
+    "akad",
     "resepsi",
     "map",
     "ngunduh-mantu",
@@ -29,14 +30,14 @@ test("renders the full invitation journey with every requested section", async (
   }
 });
 
-test("renders ceremony details, map actions, and the couple illustration accessibly", async () => {
+test("renders ceremony details, map actions, and the mempelai video scene", async () => {
   await renderPage();
 
-  expect(screen.getByRole("heading", { name: "Akad Nikah" })).toBeVisible();
+  expect(screen.getByRole("heading", { name: "Akad Nikah", level: 3 })).toBeVisible();
   expect(screen.getAllByText("Ahad, 2 Agustus 2026")).toHaveLength(2);
   expect(screen.getAllByText("Ds. Kalipucung, RT 01/RW 04, Kec. Sanankulon, Kab. Blitar")).toHaveLength(3);
   expect(screen.getByRole("link", { name: "Buka peta Rumah Mempelai Wanita" })).toHaveAttribute("target", "_blank");
-  expect(screen.getByAltText("Ilustrasi chibi Yushfi dan Winda dalam busana pengantin Jawa Timur")).toBeVisible();
+  expect(screen.getByTestId("mempelai-video")).toBeInTheDocument();
 });
 
 test("marks Arabic verses with the correct language direction", async () => {
@@ -54,12 +55,12 @@ test("uses distinct responsive artwork across the cinematic storyline", async ()
   const expectedScenes = {
     salam: "salam-mobile.webp",
     quote: "salam-mobile.webp",
-    mempelai: "couple-garden-mobile.webp",
+    akad: "pendopo-mobile.webp",
     resepsi: "pendopo-mobile.webp",
     map: "journey-mobile.webp",
     "ngunduh-mantu": "journey-mobile.webp",
-    rsvp: "evening-mobile.webp",
-    gift: "evening-mobile.webp",
+    rsvp: "rsvp-mobile.webp",
+    gift: "couple-garden-mobile.webp",
     "terima-kasih": "closing-mobile.webp",
   };
 
@@ -70,9 +71,10 @@ test("uses distinct responsive artwork across the cinematic storyline", async ()
 
   expect(screen.getByTestId("scene-resepsi")).not.toHaveAttribute(
     "src",
-    screen.getByTestId("scene-mempelai").getAttribute("src"),
+    screen.getByTestId("scene-salam").getAttribute("src"),
   );
-  expect(document.getElementById("rsvp")).toHaveClass("section-frame--dark");
+  expect(document.getElementById("rsvp")).not.toHaveClass("section-frame--dark");
+  expect(document.getElementById("gift")).not.toHaveClass("section-frame--dark");
   expect(document.getElementById("terima-kasih")).toHaveClass("section-frame--dark");
 });
 

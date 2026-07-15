@@ -1,16 +1,25 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 
+import { SectionVideoBackground } from "./SectionVideoBackground";
+
 type SectionArtwork = Readonly<{
   mobile: string;
   desktop: string;
 }>;
 
+type SectionVideo = Readonly<{
+  videoUrl: string;
+  posterUrl: string;
+}>;
+
 type SectionFrameProps = Readonly<{
   id: string;
   artwork: SectionArtwork;
+  video?: SectionVideo;
   eyebrow?: string;
   title?: string;
+  hideTitle?: boolean;
   children: ReactNode;
   className?: string;
   tone?: "light" | "dark";
@@ -21,8 +30,10 @@ type SectionFrameProps = Readonly<{
 export function SectionFrame({
   id,
   artwork,
+  video,
   eyebrow,
   title,
+  hideTitle = false,
   children,
   className = "",
   tone = "light",
@@ -36,7 +47,7 @@ export function SectionFrame({
   return (
     <section
       id={id}
-      className={`section-frame section-frame--${tone} ${className}`}
+      className={`section-frame section-frame--${tone} ${video ? "section-frame--video" : ""} ${className}`}
       aria-labelledby={headingId}
       data-scene={id}
     >
@@ -53,6 +64,7 @@ export function SectionFrame({
           src={artwork.mobile}
         />
       </picture>
+      {video ? <SectionVideoBackground posterUrl={video.posterUrl} videoUrl={video.videoUrl} /> : null}
       <div className="section-frame__veil" aria-hidden="true" />
       {showClouds ? (
         <Image
@@ -80,7 +92,7 @@ export function SectionFrame({
       ) : null}
       <div className="section-frame__content">
         {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
-        {title ? <h2 id={headingId}>{title}</h2> : null}
+        {title ? <h2 id={headingId} className={hideTitle ? "sr-only" : undefined}>{title}</h2> : null}
         {children}
       </div>
     </section>

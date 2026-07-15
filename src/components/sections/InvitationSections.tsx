@@ -1,10 +1,8 @@
-import Image from "next/image";
-
 import { invitation, type InvitationEvent } from "@/src/content/invitation";
 import { GiftDetails } from "@/src/components/gift/GiftDetails";
-import { RsvpForm } from "@/src/components/rsvp/RsvpForm";
-import { WishesList } from "@/src/components/rsvp/WishesList";
+import { RsvpSection } from "@/src/components/rsvp/RsvpSection";
 
+import { MempelaiSequence } from "./MempelaiSequence";
 import { SectionFrame } from "./SectionFrame";
 
 const artwork = (name: string) => ({
@@ -49,9 +47,10 @@ export function InvitationSections() {
         id="salam"
         artwork={artwork("salam")}
         eager
-        eyebrow="Assalamu'alaikum"
+        hideTitle
         motion="clouds"
         title="Salam pembuka"
+        video={invitation.media.salamBackground}
       >
         <p className="lead-copy">{invitation.copy.salam.greeting}</p>
         <p>{invitation.copy.salam.invitation}</p>
@@ -61,8 +60,10 @@ export function InvitationSections() {
         id="quote"
         artwork={artwork("salam")}
         eyebrow={invitation.copy.quran.reference}
+        hideTitle
         motion="foreground"
         title="Tentang pertemuan"
+        video={invitation.media.quoteBackground}
       >
         <blockquote>
           <p lang="ar" dir="rtl" className="arabic-copy">{invitation.copy.quran.arabic}</p>
@@ -70,36 +71,18 @@ export function InvitationSections() {
         </blockquote>
       </SectionFrame>
 
+      <MempelaiSequence bride={bride} groom={groom} media={invitation.media.mempelai} />
+
       <SectionFrame
-        id="mempelai"
-        artwork={artwork("couple-garden")}
-        eyebrow="Dua insan"
-        motion="both"
-        title="Mempelai"
+        id="akad"
+        artwork={artwork("pendopo")}
+        eyebrow="Rangkaian acara"
+        motion="foreground"
+        title="Akad Nikah"
+        video={invitation.media.akadBackground}
       >
-        <div className="couple-layout">
-          <div className="couple-portrait">
-            <Image
-              alt="Ilustrasi chibi Yushfi dan Winda dalam busana pengantin Jawa Timur"
-              height={1672}
-              sizes="(max-width: 44rem) 82vw, 28rem"
-              src="/images/reference/couple.png"
-              width={941}
-            />
-          </div>
-          <div className="couple-names">
-            <article>
-              <p className="role-label">Putra dari</p>
-              <h3>{groom.name}</h3>
-              <p>{groom.parents}</p>
-            </article>
-            <span className="ampersand" aria-hidden="true">&amp;</span>
-            <article>
-              <p className="role-label">Putri dari</p>
-              <h3>{bride.name}</h3>
-              <p>{bride.parents}</p>
-            </article>
-          </div>
+        <div className="event-stack">
+          <EventDetails event={invitation.events.akad} />
         </div>
       </SectionFrame>
 
@@ -108,10 +91,11 @@ export function InvitationSections() {
         artwork={artwork("pendopo")}
         eyebrow="Rangkaian acara"
         motion="foreground"
-        title="Akad & resepsi"
+        title="Resepsi"
+        tone="dark"
+        video={invitation.media.resepsiBackground}
       >
         <div className="event-stack">
-          <EventDetails event={invitation.events.akad} />
           <EventDetails event={invitation.events.reception} />
         </div>
       </SectionFrame>
@@ -149,24 +133,20 @@ export function InvitationSections() {
 
       <SectionFrame
         id="rsvp"
-        artwork={artwork("evening")}
+        artwork={artwork("rsvp")}
         eyebrow="Kehadiran & doa"
         motion="clouds"
         title="RSVP dan ucapan selamat"
-        tone="dark"
       >
-        <p className="lead-copy">Kehadiran dan doa terbaik Anda akan menjadi kebahagiaan bagi kami.</p>
-        <RsvpForm endpoint={rsvpEndpoint} />
-        <WishesList endpoint={rsvpEndpoint} />
+        <RsvpSection endpoint={rsvpEndpoint} />
       </SectionFrame>
 
       <SectionFrame
         id="gift"
-        artwork={artwork("evening")}
+        artwork={artwork("couple-garden")}
         eyebrow="Tanda kasih"
         motion="foreground"
         title="Kirimkan doa atau hadiah"
-        tone="dark"
       >
         <p>Doa restu Anda sudah lebih dari cukup. Bagi yang berkenan mengirimkan tanda kasih, berikut detailnya.</p>
         <GiftDetails />
@@ -179,6 +159,7 @@ export function InvitationSections() {
         motion="both"
         title="Terima kasih"
         tone="dark"
+        video={invitation.media.terimaKasihBackground}
       >
         <p lang="ar" dir="rtl" className="arabic-copy prayer-copy">{invitation.copy.closing.prayerArabic}</p>
         <p>{invitation.copy.closing.prayerMeaning}</p>

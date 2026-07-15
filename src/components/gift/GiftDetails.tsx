@@ -45,7 +45,7 @@ export function GiftDetails() {
       </div>
       <p className="shipping-address">
         <strong>Alamat pengiriman kado</strong>
-        {invitation.gifts.shippingAddress}
+        <span className="shipping-address-text">{invitation.gifts.shippingAddress}</span>
       </p>
       <p className="form-status" aria-live="polite">{feedback}</p>
     </div>

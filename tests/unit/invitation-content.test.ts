@@ -85,20 +85,21 @@ describe("invitation content", () => {
     });
   });
 
-  test("records requested song metadata without inventing an audio file", () => {
+  test("records requested song metadata with the provided audio file", () => {
     expect(invitation.song).toStrictEqual({
       title: "Bermuara",
       artists: "Rizky Febian dan Mahalini",
-      audioFile: null,
+      audioFile: "/assets/song.mp3",
     });
   });
 
-  test("contains exactly the ten approved menu entries", () => {
+  test("contains exactly the eleven approved menu entries", () => {
     expect(invitation.menu).toStrictEqual([
       { id: "opening", label: "Opening" },
       { id: "salam", label: "Salam" },
       { id: "quote", label: "Quote" },
       { id: "mempelai", label: "Mempelai" },
+      { id: "akad", label: "Akad" },
       { id: "resepsi", label: "Resepsi" },
       { id: "map", label: "Map" },
       { id: "ngunduh-mantu", label: "Ngunduh Mantu" },

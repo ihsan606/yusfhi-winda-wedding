@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 
+import { Card, CardContent } from "@/src/components/ui/card";
 import {
   loadWishes,
   type PublicWish,
@@ -44,12 +45,14 @@ export function WishesList({ endpoint, load = loadWishes }: WishesListProps) {
   if (items.length === 0) return <p className="wishes-note">Belum ada ucapan yang dipublikasikan.</p>;
 
   return (
-    <div className="wishes-list" aria-label="Ucapan untuk mempelai">
+    <div className="grid gap-3 mt-8 text-left" aria-label="Ucapan untuk mempelai">
       {items.map((item) => (
-        <article className="wish-item" key={item.id}>
-          <h3>{item.displayName}</h3>
-          <p>{item.wish}</p>
-        </article>
+        <Card key={item.id} className="border-l-4 border-l-secondary py-4">
+          <CardContent className="px-4">
+            <h3 className="m-0 mb-1 text-secondary text-base font-semibold">{item.displayName}</h3>
+            <p className="m-0 text-foreground">{item.wish}</p>
+          </CardContent>
+        </Card>
       ))}
     </div>
   );

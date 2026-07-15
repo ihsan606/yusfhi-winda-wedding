@@ -20,7 +20,7 @@ test("submits normalized RSVP and announces pending moderation", async () => {
   render(<RsvpForm endpoint="https://example.test/rsvp" submit={submit} />);
 
   fireEvent.change(screen.getByLabelText("Nama tamu"), { target: { value: "Keluarga Arif" } });
-  fireEvent.change(screen.getByLabelText("Kehadiran"), { target: { value: "hadir" } });
+  fireEvent.click(screen.getByRole("radio", { name: "Hadir" }));
   fireEvent.change(screen.getByLabelText("Ucapan dan doa"), { target: { value: "Semoga berkah selalu" } });
   fireEvent.click(screen.getByLabelText("Izinkan ucapan ditampilkan setelah disetujui"));
   fireEvent.click(screen.getByRole("button", { name: "Kirim konfirmasi" }));
@@ -33,4 +33,32 @@ test("keeps the form usable when the Sheet endpoint is not configured", async ()
   render(<RsvpForm endpoint="" />);
   expect(screen.getByText(/belum terhubung ke Google Sheet/i)).toBeVisible();
   expect(screen.getByRole("button", { name: "Kirim konfirmasi" })).toBeDisabled();
+});
+
+test("auto-scrolls to the gift section shortly after a successful submission", async () => {
+  vi.useFakeTimers({ shouldAdvanceTime: true });
+
+  const gift = document.createElement("section");
+  gift.id = "gift";
+  const scrollIntoView = vi.fn();
+  gift.scrollIntoView = scrollIntoView;
+  document.body.appendChild(gift);
+
+  const submit = vi.fn().mockResolvedValue({ ok: true });
+  render(<RsvpForm endpoint="https://example.test/rsvp" submit={submit} />);
+
+  fireEvent.change(screen.getByLabelText("Nama tamu"), { target: { value: "Keluarga Arif" } });
+  fireEvent.click(screen.getByRole("radio", { name: "Hadir" }));
+  fireEvent.change(screen.getByLabelText("Ucapan dan doa"), { target: { value: "Semoga berkah selalu" } });
+  fireEvent.click(screen.getByRole("button", { name: "Kirim konfirmasi" }));
+
+  await screen.findByText(/menunggu persetujuan keluarga/i);
+  expect(scrollIntoView).not.toHaveBeenCalled();
+
+  await vi.advanceTimersByTimeAsync(2000);
+
+  expect(scrollIntoView).toHaveBeenCalledWith(expect.objectContaining({ block: "start" }));
+
+  gift.remove();
+  vi.useRealTimers();
 });

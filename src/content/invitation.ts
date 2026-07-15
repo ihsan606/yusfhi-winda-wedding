@@ -32,6 +32,24 @@ export type MenuItem = {
   readonly label: string;
 };
 
+export type OpeningGateMedia = {
+  readonly videoUrl: string;
+  readonly posterUrl: string;
+};
+
+export type MempelaiMedia = {
+  readonly videoUrl: string;
+  readonly posterUrl: string;
+  readonly durationSeconds: number;
+  /** [groomStartsAt, brideStartsAt, coupleStartsAt] in seconds. */
+  readonly cueSeconds: readonly [number, number, number];
+};
+
+export type SectionBackgroundVideo = {
+  readonly videoUrl: string;
+  readonly posterUrl: string;
+};
+
 export type InvitationContent = {
   readonly couple: {
     readonly groom: Person;
@@ -47,6 +65,15 @@ export type InvitationContent = {
   readonly gifts: {
     readonly accounts: readonly GiftAccount[];
     readonly shippingAddress: string;
+  };
+  readonly media: {
+    readonly openingGate: OpeningGateMedia;
+    readonly mempelai: MempelaiMedia;
+    readonly salamBackground: SectionBackgroundVideo;
+    readonly quoteBackground: SectionBackgroundVideo;
+    readonly akadBackground: SectionBackgroundVideo;
+    readonly resepsiBackground: SectionBackgroundVideo;
+    readonly terimaKasihBackground: SectionBackgroundVideo;
   };
   readonly song: {
     readonly title: string;
@@ -140,16 +167,54 @@ export const invitation = {
     shippingAddress:
       "Jl. Raya Solo - Yogyakarta Km 11.5, RT/RW 05/02 Cupuwatu I, Purwomartani, Kec. Kalasan, Kabupaten Sleman, Daerah Istimewa Yogyakarta 55571, Indonesia.",
   },
+  media: {
+    openingGate: {
+      videoUrl:
+        "https://res.cloudinary.com/dwgmbcmi5/video/upload/f_mp4,vc_h264,q_auto/v1783784219/weddings/yusfhi/output-opening-1-nosound_tlhfgp.mp4",
+      posterUrl:
+        "https://res.cloudinary.com/dwgmbcmi5/video/upload/so_0,f_auto,q_auto/v1783784219/weddings/yusfhi/output-opening-1-nosound_tlhfgp.jpg",
+    },
+    mempelai: {
+      videoUrl: "/assets/mempelai-sequence.mp4",
+      posterUrl: "/assets/mempelai-sequence-poster.jpg",
+      durationSeconds: 12.041667,
+      // Verified against actual footage: groom's close-up starts ~3s, but the
+      // bride's dedicated close-up doesn't begin until ~7.2s (there is a wide
+      // transition shot of both from ~6-7s before her close-up starts).
+      cueSeconds: [3, 7.2, 9],
+    },
+    salamBackground: {
+      videoUrl: "/assets/bg-salam.mp4",
+      posterUrl: "/assets/bg-salam-poster.jpg",
+    },
+    quoteBackground: {
+      videoUrl: "/assets/bg-quote.mp4",
+      posterUrl: "/assets/bg-quote-poster.jpg",
+    },
+    akadBackground: {
+      videoUrl: "/assets/bg-akad-nikah.mp4",
+      posterUrl: "/assets/bg-akad-nikah-poster.jpg",
+    },
+    resepsiBackground: {
+      videoUrl: "/assets/bg-resepsi.mp4",
+      posterUrl: "/assets/bg-resepsi-poster.jpg",
+    },
+    terimaKasihBackground: {
+      videoUrl: "/assets/bg-terima-kasih.mp4",
+      posterUrl: "/assets/bg-terima-kasih-poster.jpg",
+    },
+  },
   song: {
     title: "Bermuara",
     artists: "Rizky Febian dan Mahalini",
-    audioFile: null,
+    audioFile: "/assets/song.mp3",
   },
   menu: [
     { id: "opening", label: "Opening" },
     { id: "salam", label: "Salam" },
     { id: "quote", label: "Quote" },
     { id: "mempelai", label: "Mempelai" },
+    { id: "akad", label: "Akad" },
     { id: "resepsi", label: "Resepsi" },
     { id: "map", label: "Map" },
     { id: "ngunduh-mantu", label: "Ngunduh Mantu" },
