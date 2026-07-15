@@ -216,7 +216,6 @@ export const invitation = {
     { id: "mempelai", label: "Mempelai" },
     { id: "akad", label: "Akad" },
     { id: "resepsi", label: "Resepsi" },
-    { id: "map", label: "Map" },
     { id: "ngunduh-mantu", label: "Ngunduh Mantu" },
     { id: "rsvp", label: "RSVP" },
     { id: "gift", label: "Gift" },

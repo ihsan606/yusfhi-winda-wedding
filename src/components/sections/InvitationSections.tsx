@@ -31,14 +31,21 @@ function EventDetails({ event }: Readonly<{ event: InvitationEvent }>) {
           <dd>{venue.address}</dd>
         </div>
       </dl>
+      <a
+        className="event-detail__map"
+        href={venue.mapUrl}
+        target="_blank"
+        rel="noreferrer"
+        aria-label={`Buka peta ${venue.name}`}
+      >
+        Buka Google Maps
+      </a>
     </article>
   );
 }
 
 export function InvitationSections() {
   const { bride, groom } = invitation.couple;
-  const brideVenue = invitation.venues["bride-home"];
-  const groomVenue = invitation.venues["groom-home"];
   const rsvpEndpoint = process.env.NEXT_PUBLIC_RSVP_ENDPOINT ?? "";
 
   return (
@@ -99,27 +106,6 @@ export function InvitationSections() {
       >
         <div className="event-stack">
           <EventDetails event={invitation.events.reception} />
-        </div>
-      </SectionFrame>
-
-      <SectionFrame
-        id="map"
-        artwork={artwork("journey")}
-        eyebrow="Petunjuk lokasi"
-        motion="clouds"
-        title="Temukan kami"
-      >
-        <div className="map-stack">
-          <article className="map-place">
-            <h3>{brideVenue.name}</h3>
-            <p>{brideVenue.address}</p>
-            <a href={brideVenue.mapUrl} target="_blank" rel="noreferrer" aria-label={`Buka peta ${brideVenue.name}`}>Buka Google Maps</a>
-          </article>
-          <article className="map-place">
-            <h3>{groomVenue.name}</h3>
-            <p>{groomVenue.address}</p>
-            <a href={groomVenue.mapUrl} target="_blank" rel="noreferrer" aria-label={`Buka peta ${groomVenue.name}`}>Buka Google Maps</a>
-          </article>
         </div>
       </SectionFrame>
 

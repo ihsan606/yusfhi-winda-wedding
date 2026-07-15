@@ -20,7 +20,6 @@ test("renders the full invitation journey with every requested section", async (
     "mempelai",
     "akad",
     "resepsi",
-    "map",
     "ngunduh-mantu",
     "rsvp",
     "gift",
@@ -30,13 +29,18 @@ test("renders the full invitation journey with every requested section", async (
   }
 });
 
-test("renders ceremony details, map actions, and the mempelai video scene", async () => {
+test("renders ceremony details with an inline map link per event, and the mempelai video scene", async () => {
   await renderPage();
 
   expect(screen.getByRole("heading", { name: "Akad Nikah", level: 3 })).toBeVisible();
   expect(screen.getAllByText("Ahad, 2 Agustus 2026")).toHaveLength(2);
-  expect(screen.getAllByText("Ds. Kalipucung, RT 01/RW 04, Kec. Sanankulon, Kab. Blitar")).toHaveLength(3);
-  expect(screen.getByRole("link", { name: "Buka peta Rumah Mempelai Wanita" })).toHaveAttribute("target", "_blank");
+  expect(screen.getAllByText("Ds. Kalipucung, RT 01/RW 04, Kec. Sanankulon, Kab. Blitar")).toHaveLength(2);
+
+  const brideMapLinks = screen.getAllByRole("link", { name: "Buka peta Rumah Mempelai Wanita" });
+  expect(brideMapLinks).toHaveLength(2);
+  for (const link of brideMapLinks) expect(link).toHaveAttribute("target", "_blank");
+
+  expect(screen.getByRole("link", { name: "Buka peta Rumah Mempelai Pria" })).toHaveAttribute("target", "_blank");
   expect(screen.getByTestId("mempelai-video")).toBeInTheDocument();
 });
 
@@ -57,7 +61,6 @@ test("uses distinct responsive artwork across the cinematic storyline", async ()
     quote: "salam-mobile.webp",
     akad: "pendopo-mobile.webp",
     resepsi: "pendopo-mobile.webp",
-    map: "journey-mobile.webp",
     "ngunduh-mantu": "journey-mobile.webp",
     rsvp: "rsvp-mobile.webp",
     gift: "couple-garden-mobile.webp",

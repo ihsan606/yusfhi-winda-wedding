@@ -93,7 +93,7 @@ describe("invitation content", () => {
     });
   });
 
-  test("contains exactly the eleven approved menu entries", () => {
+  test("contains exactly the ten approved menu entries", () => {
     expect(invitation.menu).toStrictEqual([
       { id: "opening", label: "Opening" },
       { id: "salam", label: "Salam" },
@@ -101,7 +101,6 @@ describe("invitation content", () => {
       { id: "mempelai", label: "Mempelai" },
       { id: "akad", label: "Akad" },
       { id: "resepsi", label: "Resepsi" },
-      { id: "map", label: "Map" },
       { id: "ngunduh-mantu", label: "Ngunduh Mantu" },
       { id: "rsvp", label: "RSVP" },
       { id: "gift", label: "Gift" },
