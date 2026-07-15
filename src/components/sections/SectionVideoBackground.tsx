@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState, useSyncExternalStore } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 
 import { useVisibilityAutoplay } from "@/src/lib/use-visibility-autoplay";
 
@@ -28,8 +28,7 @@ export function SectionVideoBackground({ videoUrl, posterUrl }: SectionVideoBack
 
   const showVideo = !prefersReducedMotion && !failed;
 
-  const handlePlayError = useCallback(() => setFailed(true), []);
-  useVisibilityAutoplay(videoRef, { enabled: showVideo, onPlayError: handlePlayError });
+  useVisibilityAutoplay(videoRef, { enabled: showVideo });
 
   if (!showVideo) {
     return null;

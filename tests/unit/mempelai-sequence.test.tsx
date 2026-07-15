@@ -70,17 +70,15 @@ test("shows the static profile panel when the video errors", () => {
   expect(screen.getByRole("heading", { name: bride.name, level: 3 })).toBeVisible();
 });
 
-test("shows the static profile panel when the play promise rejects", async () => {
+test("keeps the video mounted so it can retry after a play promise rejects", async () => {
   const playSpy = vi
     .spyOn(HTMLMediaElement.prototype, "play")
     .mockImplementation(() => Promise.reject(new Error("blocked")));
 
   renderSequence();
 
-  expect(
-    await screen.findByRole("heading", { name: groom.name, level: 3 }),
-  ).toBeVisible();
-  expect(screen.queryByTestId("mempelai-video")).not.toBeInTheDocument();
+  await vi.waitFor(() => expect(playSpy).toHaveBeenCalled());
+  expect(screen.getByTestId("mempelai-video")).toBeInTheDocument();
 
   playSpy.mockRestore();
 });

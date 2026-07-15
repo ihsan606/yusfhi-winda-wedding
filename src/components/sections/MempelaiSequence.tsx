@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState, useSyncExternalStore } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 
 import type { MempelaiMedia, Person } from "@/src/content/invitation";
 import { getMempelaiPhase, type MempelaiPhase } from "@/src/lib/mempelai-timeline";
@@ -53,8 +53,7 @@ export function MempelaiSequence({ media, groom, bride }: MempelaiSequenceProps)
 
   const showStatic = prefersReducedMotion || videoFailed;
 
-  const handlePlayError = useCallback(() => setVideoFailed(true), []);
-  useVisibilityAutoplay(videoRef, { enabled: !showStatic, onPlayError: handlePlayError });
+  useVisibilityAutoplay(videoRef, { enabled: !showStatic });
 
   const handleTimeUpdate = () => {
     const video = videoRef.current;
