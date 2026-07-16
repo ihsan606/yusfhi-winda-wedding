@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Cormorant_Garamond, Dancing_Script, Lora } from "next/font/google";
+import { Arima, Dancing_Script } from "next/font/google";
 
 import "./globals.css";
 import "./rsvp-shadcn.css";
@@ -12,18 +12,9 @@ const dancingScript = Dancing_Script({
   display: "swap",
 });
 
-const cormorantGaramond = Cormorant_Garamond({
+const arima = Arima({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-display",
-  display: "swap",
-});
-
-const lora = Lora({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-body",
   display: "swap",
 });
@@ -39,8 +30,8 @@ type RootLayoutProps = Readonly<{
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    <html lang="id">
-      <body className={`${dancingScript.variable} ${cormorantGaramond.variable} ${lora.variable}`}>{children}</body>
+    <html lang="id" className={`${dancingScript.variable} ${arima.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }
