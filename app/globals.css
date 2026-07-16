@@ -71,9 +71,7 @@ h1 span { display: block; color: var(--gold); font-size: .7em; }
 .section-frame__art { width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .section-frame__veil { z-index: -1; background: rgb(251 245 233 / .48); backdrop-filter: blur(1px); }
 .section-frame__content { position: relative; z-index: 2; width: min(100%, 40rem); text-align: center; }
-.section-frame__clouds, .section-frame__foreground { position: absolute; z-index: 0; pointer-events: none; user-select: none; }
-.section-frame__clouds { top: 8%; left: -18%; width: min(80vw, 42rem); height: auto; opacity: .44; animation: cloud-drift 24s ease-in-out infinite alternate; }
-.section-frame__foreground { right: -18%; bottom: -2%; width: min(125vw, 62rem); height: auto; opacity: .68; transform-origin: 72% 100%; animation: foreground-breathe 9s ease-in-out infinite alternate; }
+.section-frame__foreground { position: absolute; z-index: 0; pointer-events: none; user-select: none; right: -18%; bottom: -2%; width: min(125vw, 62rem); height: auto; opacity: .68; transform-origin: 72% 100%; animation: foreground-breathe 9s ease-in-out infinite alternate; }
 .section-frame--dark .section-frame__veil { background: rgb(6 24 38 / .48); }
 .section-frame--dark h2, .section-frame--dark h3, .section-frame--dark p, .section-frame--dark .lead-copy, .section-frame--dark .arabic-copy { color: #fff8e8; text-shadow: 0 2px 18px rgb(0 0 0 / .42); }
 .section-frame--dark .eyebrow, .section-frame--dark .role-label, .section-frame--dark dt { color: #e7c47f; }
@@ -165,11 +163,6 @@ dd { margin: .2rem 0 0; color: var(--ink); line-height: 1.55; }
 .section-frame--dark .gift-account button { color: #fff8e8; }
 .wishes-note { margin: 1.5rem 0 0; color: var(--muted-ink); }
 
-@keyframes cloud-drift {
-  from { transform: translate3d(-2%, 0, 0); }
-  to { transform: translate3d(14%, 1.5rem, 0); }
-}
-
 @keyframes foreground-breathe {
   from { transform: translate3d(0, 1.5%, 0) rotate(-.35deg); }
   to { transform: translate3d(-1.5%, 0, 0) rotate(.35deg); }
@@ -197,11 +190,10 @@ dd { margin: .2rem 0 0; color: var(--ink); line-height: 1.55; }
   .couple-names { align-content: center; }
   .event-stack, .gift-stack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #akad .event-stack, #resepsi .event-stack, #ngunduh-mantu .event-stack { grid-template-columns: minmax(0, 1fr); }
-  .section-frame__clouds { left: -4%; width: min(48vw, 44rem); }
   .section-frame__foreground { right: -6%; width: min(78vw, 68rem); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .section-frame__clouds, .section-frame__foreground, .section-frame__content { animation: none; }
+  .section-frame__foreground, .section-frame__content { animation: none; }
 }

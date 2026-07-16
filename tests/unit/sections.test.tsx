@@ -86,12 +86,10 @@ test("uses distinct responsive artwork across the cinematic storyline", async ()
 test("renders generated raster motion layers as decorative images", async () => {
   await renderPage();
 
-  const cloudLayers = screen.getAllByTestId("motion-clouds");
   const foregroundLayers = screen.getAllByTestId("motion-foreground");
 
-  expect(cloudLayers.length).toBeGreaterThan(0);
   expect(foregroundLayers.length).toBeGreaterThan(0);
-  for (const image of [...cloudLayers, ...foregroundLayers]) {
+  for (const image of foregroundLayers) {
     expect(image).toHaveAttribute("alt", "");
   }
 });

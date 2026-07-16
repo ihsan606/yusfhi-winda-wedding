@@ -23,7 +23,7 @@ type SectionFrameProps = Readonly<{
   children: ReactNode;
   className?: string;
   tone?: "light" | "dark";
-  motion?: "none" | "clouds" | "foreground" | "both";
+  motion?: "none" | "foreground";
   eager?: boolean;
 }>;
 
@@ -41,8 +41,7 @@ export function SectionFrame({
   eager = false,
 }: SectionFrameProps) {
   const headingId = title ? `${id}-title` : undefined;
-  const showClouds = motion === "clouds" || motion === "both";
-  const showForeground = motion === "foreground" || motion === "both";
+  const showForeground = motion === "foreground";
 
   return (
     <section
@@ -66,18 +65,6 @@ export function SectionFrame({
       </picture>
       {video ? <SectionVideoBackground posterUrl={video.posterUrl} videoUrl={video.videoUrl} /> : null}
       <div className="section-frame__veil" aria-hidden="true" />
-      {showClouds ? (
-        <Image
-          alt=""
-          aria-hidden="true"
-          className="section-frame__clouds"
-          data-testid="motion-clouds"
-          height={512}
-          src="/images/generated/clouds@2x.png"
-          unoptimized
-          width={1024}
-        />
-      ) : null}
       {showForeground ? (
         <Image
           alt=""

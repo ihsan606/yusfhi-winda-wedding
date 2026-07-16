@@ -55,7 +55,7 @@ export function InvitationSections() {
         artwork={artwork("salam")}
         eager
         hideTitle
-        motion="clouds"
+        motion="none"
         title="Salam pembuka"
         video={invitation.media.salamBackground}
       >
@@ -86,7 +86,7 @@ export function InvitationSections() {
         id="countdown"
         artwork={artwork("pendopo")}
         eyebrow="Menghitung hari"
-        motion="clouds"
+        motion="none"
         title="Menuju hari bahagia"
       >
         <p className="lead-copy">{invitation.events.akad.dateLabel}</p>
@@ -134,7 +134,7 @@ export function InvitationSections() {
         id="rsvp"
         artwork={artwork("rsvp")}
         eyebrow="Kehadiran & doa"
-        motion="clouds"
+        motion="none"
         title="RSVP dan ucapan selamat"
       >
         <RsvpSection endpoint={rsvpEndpoint} />
@@ -155,7 +155,7 @@ export function InvitationSections() {
         id="terima-kasih"
         artwork={artwork("closing")}
         eyebrow="Matur nuwun"
-        motion="both"
+        motion="foreground"
         title="Terima kasih"
         tone="dark"
         video={invitation.media.terimaKasihBackground}
