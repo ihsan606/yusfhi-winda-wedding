@@ -32,7 +32,7 @@
   --radius-md: calc(var(--rs-radius) - 2px);
   --radius-lg: var(--rs-radius);
   --radius-xl: calc(var(--rs-radius) + 4px);
-  --font-sans: Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-body), Georgia, "Times New Roman", serif;
 }
 
 .rsvp-shadcn {
@@ -55,7 +55,23 @@
   --rs-border: color-mix(in srgb, #a77a42 35%, transparent);
   --rs-input: color-mix(in srgb, #a77a42 45%, transparent);
   --rs-ring: #40576a;
-  --rs-radius: 0rem;
-  font-family: Georgia, "Times New Roman", serif;
+  --rs-radius: 1rem;
+  font-family: var(--font-body), Georgia, "Times New Roman", serif;
   color: var(--rs-foreground);
+}
+
+/* globals.css sets unlayered h1-h3 rules for the rest of the site; unlayered
+   CSS always wins over Tailwind's layered utilities regardless of
+   specificity, so those rules would otherwise leak in here and override the
+   Tailwind-sized shadcn components. Reset them back to Tailwind's control. */
+.rsvp-shadcn h1,
+.rsvp-shadcn h2,
+.rsvp-shadcn h3,
+.rsvp-shadcn h4 {
+  font-family: inherit;
+  font-size: revert;
+  font-weight: inherit;
+  line-height: inherit;
+  color: inherit;
+  margin: revert;
 }

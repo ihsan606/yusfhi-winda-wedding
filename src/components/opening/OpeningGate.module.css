@@ -36,6 +36,7 @@
   text-align: center;
   background: color-mix(in srgb, #fff8e8 90%, transparent);
   border: 1px solid color-mix(in srgb, #a77a42 52%, transparent);
+  border-radius: var(--card-radius, 1.1rem);
   transition: opacity 400ms ease;
 }
 
@@ -45,9 +46,9 @@
 }
 
 .eyebrow, .to { margin: 0; color: #a77a42; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; }
-.content h2 { margin: .6rem 0 1.5rem; color: #40576a; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.3rem, 11vw, 3.8rem); font-weight: 400; line-height: .9; }
+.content h2 { margin: .6rem 0 1.5rem; color: #40576a; font-family: var(--font-display), Georgia, serif; font-size: clamp(1.8rem, 9vw, 2.8rem); font-weight: 600; line-height: .98; }
 .content h2 span { display: block; color: #a77a42; font-size: .72em; }
-.guest { margin: .35rem 0 1.25rem; color: #2b3a3a; font-family: Georgia, "Times New Roman", serif; font-size: 1.1rem; }
-.content button { min-height: 2.75rem; padding: .7rem 1rem; border: 0; background: #40576a; color: #fff8e8; cursor: pointer; font: 700 1rem Georgia, "Times New Roman", serif; }
+.guest { margin: .35rem 0 1.25rem; color: #2b3a3a; font-family: var(--font-body), Georgia, serif; font-size: 1.1rem; }
+.content button { min-height: 2.75rem; padding: .7rem 1rem; border: 0; border-radius: var(--pill-radius, 999px); background: #40576a; color: #fff8e8; cursor: pointer; font: 700 1rem var(--font-body), Georgia, serif; }
 
 @media (prefers-reduced-motion: reduce) { .content, .overlay { transition: none; } }

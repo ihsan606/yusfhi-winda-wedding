@@ -50,10 +50,10 @@ export function WishesList({ endpoint, load = loadWishes }: WishesListProps) {
       aria-label="Ucapan untuk mempelai"
     >
       {items.map((item) => (
-        <Card key={item.id} className="border-l-4 border-l-secondary py-4">
-          <CardContent className="px-4">
-            <h3 className="m-0 mb-1 text-secondary text-base font-semibold">{item.displayName}</h3>
-            <p className="m-0 text-foreground">{item.wish}</p>
+        <Card key={item.id} className="py-3 gap-1">
+          <CardContent className="px-3.5">
+            <h3 className="m-0 mb-0.5 text-secondary text-sm font-semibold">{item.displayName}</h3>
+            <p className="m-0 text-sm leading-snug text-foreground">{item.wish}</p>
           </CardContent>
         </Card>
       ))}

@@ -28,7 +28,7 @@ export function RsvpSection({ endpoint, submit }: RsvpSectionProps) {
       <p className="lead-copy">Kehadiran dan doa terbaik Anda akan menjadi kebahagiaan bagi kami.</p>
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
         <DialogTrigger asChild>
-          <Button className="mt-6">Isi Ucapan &amp; Konfirmasi Kehadiran</Button>
+          <Button className="mt-6 min-h-11 rounded-full px-6">Isi Ucapan &amp; Konfirmasi Kehadiran</Button>
         </DialogTrigger>
         <DialogContent className="rsvp-shadcn max-h-[90svh] overflow-y-auto sm:max-w-md">
           <DialogHeader>

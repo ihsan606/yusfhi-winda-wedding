@@ -29,6 +29,7 @@ type AudioPlayerProviderProps = Readonly<{
 
 export function AudioPlayerProvider({ audioFile, children }: AudioPlayerProviderProps) {
   const audioRef = useRef<HTMLAudioElement>(null);
+  const wantsPlayingRef = useRef(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
 
@@ -40,12 +41,26 @@ export function AudioPlayerProvider({ audioFile, children }: AudioPlayerProvider
     audio.muted = false;
     setIsMuted(false);
     setIsPlaying(true);
+    wantsPlayingRef.current = true;
 
     const result = audio.play();
     if (result && typeof result.catch === "function") {
-      result.catch(() => setIsPlaying(false));
+      result.catch(() => {
+        wantsPlayingRef.current = false;
+        setIsPlaying(false);
+      });
     }
   }, [isPlaying]);
+
+  const handleUnexpectedPause = useCallback(() => {
+    const audio = audioRef.current;
+    if (!audio || !wantsPlayingRef.current || audio.ended) return;
+
+    const result = audio.play();
+    if (result && typeof result.catch === "function") {
+      result.catch(() => {});
+    }
+  }, []);
 
   const toggleMute = useCallback(() => {
     if (!isPlaying) {
@@ -64,7 +79,17 @@ export function AudioPlayerProvider({ audioFile, children }: AudioPlayerProvider
     <AudioPlayerContext.Provider value={{ isPlaying, isMuted, hasSong: audioFile !== null, start, toggleMute }}>
       {children}
       {audioFile ? (
-        <audio ref={audioRef} hidden loop preload="none" onError={() => setIsPlaying(false)}>
+        <audio
+          ref={audioRef}
+          hidden
+          loop
+          preload="none"
+          onError={() => {
+            wantsPlayingRef.current = false;
+            setIsPlaying(false);
+          }}
+          onPause={handleUnexpectedPause}
+        >
           <source src={audioFile} type="audio/mpeg" />
         </audio>
       ) : null}
