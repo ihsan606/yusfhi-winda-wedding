@@ -123,8 +123,8 @@ export const invitation = {
     reception: {
       title: "Resepsi",
       dateLabel: "Ahad, 2 Agustus 2026",
-      timeLabel: "12.00 WIB - selesai",
-      startsAt: "2026-08-02T12:00:00+07:00",
+      timeLabel: "13.00 WIB - selesai",
+      startsAt: "2026-08-02T13:00:00+07:00",
       endsAt: null,
       endLabel: "Selesai",
       venueId: "bride-home",

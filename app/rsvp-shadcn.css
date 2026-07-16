@@ -60,18 +60,26 @@
   color: var(--rs-foreground);
 }
 
-/* globals.css sets unlayered h1-h3 rules for the rest of the site; unlayered
-   CSS always wins over Tailwind's layered utilities regardless of
-   specificity, so those rules would otherwise leak in here and override the
-   Tailwind-sized shadcn components. Reset them back to Tailwind's control. */
-.rsvp-shadcn h1,
-.rsvp-shadcn h2,
-.rsvp-shadcn h3,
-.rsvp-shadcn h4 {
-  font-family: inherit;
-  font-size: revert;
-  font-weight: inherit;
-  line-height: inherit;
-  color: inherit;
-  margin: revert;
+/* Preflight is skipped in this scope (see file header), so form controls
+   don't get Tailwind's usual "button, input { font: inherit }" reset and
+   fall back to the browser's system UI font instead of the site's font.
+   Only font-family is forced here (native widget rendering resists a plain
+   "inherit") — font-size/color are left alone so each component's own
+   Tailwind utility classes (text-sm, text-primary-foreground, etc.) keep
+   full control instead of being clobbered by this unlayered rule. */
+.rsvp-shadcn button,
+.rsvp-shadcn input,
+.rsvp-shadcn textarea,
+.rsvp-shadcn select {
+  appearance: none;
+  font-family: var(--font-body), Georgia, "Times New Roman", serif;
+}
+
+/* globals.css's h1-h3 rules live in @layer base, so Tailwind's utility
+   classes (layer(utilities)) applied directly on these elements correctly
+   take precedence for size/weight/margin without needing a reset here.
+   Guest-submitted wish names still read better in the plain body font than
+   in the cursive display font used for section titles. */
+.rsvp-shadcn h3 {
+  font-family: var(--font-body), Georgia, serif;
 }
