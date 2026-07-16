@@ -139,6 +139,15 @@ dt { color: var(--gold); font-size: .78rem; letter-spacing: .08em; text-transfor
 dd { margin: .2rem 0 0; color: var(--ink); line-height: 1.55; }
 .event-detail__map { display: flex; margin-top: 1rem; border: 1px solid var(--deep-blue); border-radius: var(--pill-radius); color: var(--deep-blue); }
 .section-frame--dark .event-detail__map { border-color: #e7c47f; color: #fff8e8; }
+
+.countdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; min-height: 5.5rem; }
+.countdown-unit { display: grid; gap: .2rem; justify-items: center; padding: 1rem .4rem; background: color-mix(in srgb, var(--ivory) 88%, transparent); border: 1px solid var(--line); border-radius: var(--card-radius); }
+.countdown-unit strong { font-family: var(--font-romantic), cursive; font-size: 1.9rem; font-weight: 700; color: var(--deep-blue); }
+.countdown-unit span { font-size: .68rem; letter-spacing: .06em; text-transform: uppercase; color: var(--gold); }
+.section-frame--dark .countdown-unit { background: rgb(20 37 48 / .78); border-color: rgb(231 196 127 / .5); }
+.section-frame--dark .countdown-unit strong { color: #fff8e8; }
+.section-frame--video .countdown-unit { background: color-mix(in srgb, var(--ivory) 58%, transparent); backdrop-filter: blur(8px); }
+.section-frame--video.section-frame--dark .countdown-unit { background: rgb(20 37 48 / .55); backdrop-filter: blur(8px); }
 .gift-stack { max-width: calc(100% - clamp(3.5rem, 14vw, 4.5rem) * 2); margin-inline: auto; }
 .gift-account { display: grid; gap: .25rem; }
 .gift-account p, .gift-account strong, .gift-account span { margin: 0; }

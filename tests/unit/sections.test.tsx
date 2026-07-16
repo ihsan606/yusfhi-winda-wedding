@@ -18,6 +18,7 @@ test("renders the full invitation journey with every requested section", async (
     "salam",
     "quote",
     "mempelai",
+    "countdown",
     "akad",
     "resepsi",
     "ngunduh-mantu",
@@ -33,7 +34,7 @@ test("renders ceremony details with an inline map link per event, and the mempel
   await renderPage();
 
   expect(screen.getByRole("heading", { name: "Akad Nikah", level: 2 })).toBeVisible();
-  expect(screen.getAllByText("Ahad, 2 Agustus 2026")).toHaveLength(2);
+  expect(screen.getAllByText("Ahad, 2 Agustus 2026")).toHaveLength(3);
   expect(screen.getAllByText("Ds. Kalipucung, RT 01/RW 04, Kec. Sanankulon, Kab. Blitar")).toHaveLength(2);
 
   const brideMapLinks = screen.getAllByRole("link", { name: "Buka peta Rumah Mempelai Wanita" });
@@ -59,6 +60,7 @@ test("uses distinct responsive artwork across the cinematic storyline", async ()
   const expectedScenes = {
     salam: "salam-mobile.webp",
     quote: "salam-mobile.webp",
+    countdown: "pendopo-mobile.webp",
     akad: "pendopo-mobile.webp",
     resepsi: "pendopo-mobile.webp",
     "ngunduh-mantu": "journey-mobile.webp",

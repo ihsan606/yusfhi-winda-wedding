@@ -2,6 +2,7 @@ import { invitation, type InvitationEvent } from "@/src/content/invitation";
 import { GiftDetails } from "@/src/components/gift/GiftDetails";
 import { RsvpSection } from "@/src/components/rsvp/RsvpSection";
 
+import { CountdownTimer } from "./CountdownTimer";
 import { MempelaiSequence } from "./MempelaiSequence";
 import { SectionFrame } from "./SectionFrame";
 
@@ -80,6 +81,17 @@ export function InvitationSections() {
       </SectionFrame>
 
       <MempelaiSequence bride={bride} groom={groom} media={invitation.media.mempelai} />
+
+      <SectionFrame
+        id="countdown"
+        artwork={artwork("pendopo")}
+        eyebrow="Menghitung hari"
+        motion="clouds"
+        title="Menuju hari bahagia"
+      >
+        <p className="lead-copy">{invitation.events.akad.dateLabel}</p>
+        <CountdownTimer targetIso={invitation.events.akad.startsAt} />
+      </SectionFrame>
 
       <SectionFrame
         id="akad"
